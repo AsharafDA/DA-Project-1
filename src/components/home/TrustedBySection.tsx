@@ -1,12 +1,24 @@
 import { motion } from "framer-motion";
+import ScrollingLogo1 from "../../assets/ScrollingLogo1.png";
+import ScrollingLogo2 from "../../assets/ScrollingLogo2.png";
+import ScrollingLogo3 from "../../assets/ScrollingLogo3.png";
+import ScrollingLogo4 from "../../assets/ScrollingLogo4.png";
+import ScrollingLogo5 from "../../assets/ScrollingLogo5.png";
+import ScrollingLogo6 from "../../assets/ScrollingLogo6.png";
+import ScrollingLogo7 from "../../assets/ScrollingLogo7.png";
+import ScrollingLogo8 from "../../assets/ScrollingLogo8.png";
+import ScrollingLogo9 from "../../assets/ScrollingLogo9.png";
 
 const clients = [
-  { name: "MediCare+", icon: "🏥" },
-  { name: "Global Edu", icon: "🎓" },
-  { name: "EcoFuture", icon: "🌱" },
-  { name: "HealthFirst", icon: "❤️" },
-  { name: "LearnTech", icon: "📚" },
-  { name: "GreenWorld", icon: "🌍" },
+  { name: "MediCare+", icon: ScrollingLogo1 },
+  { name: "Global Edu", icon: ScrollingLogo2 },
+  { name: "EcoFuture", icon: ScrollingLogo3 },
+  { name: "HealthFirst", icon: ScrollingLogo4 },
+  { name: "LearnTech", icon: ScrollingLogo5 },
+  { name: "GreenWorld", icon: ScrollingLogo6 },
+  { name: "GreenWorld", icon: ScrollingLogo7 },
+  { name: "GreenWorld", icon: ScrollingLogo8 },
+  { name: "GreenWorld", icon: ScrollingLogo9 },
 ];
 
 const TrustedBySection = () => {
@@ -24,7 +36,8 @@ const TrustedBySection = () => {
             Trusted by Industry Leaders
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Join hundreds of forward-thinking organizations already transforming their operations with DataApps' intelligent platforms.
+            Join hundreds of forward-thinking organizations already transforming
+            their operations with DataApps' intelligent platforms.
           </p>
         </motion.div>
 
@@ -32,16 +45,21 @@ const TrustedBySection = () => {
         <div className="relative">
           <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-surface-soft to-transparent z-10" />
           <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-surface-soft to-transparent z-10" />
-          
+
           <div className="flex overflow-hidden">
             <div className="marquee flex gap-8 py-4">
               {[...clients, ...clients].map((client, index) => (
                 <div
                   key={index}
-                  className="flex items-center gap-3 px-6 py-4 bg-background rounded-xl border border-border/50 shadow-sm hover:shadow-md transition-shadow shrink-0"
+                  className="flex items-center gap-3 px-6 py-1 bg-background rounded-xl border border-border/50 shadow-sm hover:shadow-md transition-shadow shrink-0"
                 >
-                  <span className="text-2xl">{client.icon}</span>
-                  <span className="font-semibold text-foreground whitespace-nowrap">{client.name}</span>
+                  {/* <span className="text-2xl">{client.icon}</span> */}
+                  <img
+                    src={client.icon}
+                    alt={client.name}
+                    width="100"
+                    height="40"
+                  />
                 </div>
               ))}
             </div>
@@ -49,7 +67,7 @@ const TrustedBySection = () => {
         </div>
 
         {/* Stats */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -72,7 +90,7 @@ const TrustedBySection = () => {
               <div className="text-muted-foreground text-sm">{stat.label}</div>
             </div>
           ))}
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );

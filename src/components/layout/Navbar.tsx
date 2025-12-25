@@ -4,12 +4,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { services } from "@/data/services";
+import { products } from "@/data/products";
 import logo from "@/assets/logo.png";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [isProductsOpen, setIsProductsOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -29,7 +31,7 @@ const Navbar = () => {
     { name: "Home", path: "/" },
     { name: "About", path: "/#about" },
     { name: "Services", path: "/#services", hasDropdown: true },
-    { name: "Products", path: "/#products" },
+    { name: "Products", path: "/#products", hasDropdown1: true },
     { name: "Contact", path: "/#contact" },
   ];
 
@@ -63,6 +65,15 @@ const Navbar = () => {
                     {link.name}
                     <ChevronDown className="w-4 h-4" />
                   </button>
+                ) : link.hasDropdown1 ? (
+                  <button
+                    className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors font-medium"
+                    onMouseEnter={() => setIsProductsOpen(true)}
+                    onMouseLeave={() => setIsProductsOpen(false)}
+                  >
+                    {link.name}
+                    <ChevronDown className="w-4 h-4" />
+                  </button>
                 ) : (
                   <Link
                     to={link.path}
@@ -92,10 +103,49 @@ const Navbar = () => {
                               to={`/services/${service.id}`}
                               className="flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-colors group"
                             >
-                              <div className={`p-2 rounded-lg bg-gradient-to-br ${service.color} text-white`}>
+                              <div
+                                className={`p-2 rounded-lg bg-gradient-to-br ${service.color} text-white`}
+                              >
                                 <service.icon className="w-4 h-4" />
                               </div>
-                              <span className="font-medium text-sm">{service.shortTitle}</span>
+                              <span className="font-medium text-sm">
+                                {service.shortTitle}
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                )}
+
+                {link.hasDropdown1 && (
+                  <AnimatePresence>
+                    {isProductsOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 10 }}
+                        transition={{ duration: 0.2 }}
+                        className="absolute top-full left-0 mt-2 w-80 bg-background border border-border rounded-2xl shadow-xl p-4"
+                        onMouseEnter={() => setIsProductsOpen(true)}
+                        onMouseLeave={() => setIsProductsOpen(false)}
+                      >
+                        <div className="space-y-1">
+                          {products.map((product) => (
+                            <Link
+                              key={product.id}
+                              to={`/services/${product.id}`}
+                              className="flex items-center gap-3 p-3 rounded-xl hover:bg-muted transition-colors group"
+                            >
+                              <div
+                                className={`p-2 rounded-lg bg-gradient-to-br ${product.color} text-white`}
+                              >
+                                <product.icon className="w-4 h-4" />
+                              </div>
+                              <span className="font-medium text-sm">
+                                {product.fullName}
+                              </span>
                             </Link>
                           ))}
                         </div>
@@ -105,6 +155,8 @@ const Navbar = () => {
                 )}
               </div>
             ))}
+
+            {/* Products */}
           </div>
 
           {/* CTA Button */}
@@ -119,7 +171,11 @@ const Navbar = () => {
             className="lg:hidden p-2 text-foreground"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isMobileMenuOpen ? (
+              <X className="w-6 h-6" />
+            ) : (
+              <Menu className="w-6 h-6" />
+            )}
           </button>
         </div>
       </div>
@@ -143,7 +199,11 @@ const Navbar = () => {
                         onClick={() => setIsServicesOpen(!isServicesOpen)}
                       >
                         {link.name}
-                        <ChevronDown className={`w-4 h-4 transition-transform ${isServicesOpen ? "rotate-180" : ""}`} />
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform ${
+                            isServicesOpen ? "rotate-180" : ""
+                          }`}
+                        />
                       </button>
                       <AnimatePresence>
                         {isServicesOpen && (

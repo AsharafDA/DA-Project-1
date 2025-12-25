@@ -94,7 +94,7 @@ const AboutSection = () => {
         </div>
 
         {/* Stats Row */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -117,7 +117,7 @@ const AboutSection = () => {
               <div className="text-muted-foreground text-sm">{stat.description}</div>
             </div>
           ))}
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   );

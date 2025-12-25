@@ -104,16 +104,16 @@ const HeroSection = () => {
             transition={{ duration: 1, delay: 0.8 }}
             className="mt-16 relative"
           >
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-border/50 bg-background">
+            {/* <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-border/50 bg-background">
               <img
                 src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=600&fit=crop"
                 alt="Dashboard Preview"
                 className="w-full h-auto"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-            </div>
+            </div> */}
             {/* Floating Stats Cards */}
-            <motion.div
+            {/* <motion.div
               initial={{ opacity: 0, x: -40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 1.2 }}
@@ -130,7 +130,7 @@ const HeroSection = () => {
             >
               <div className="text-2xl font-bold text-green-500">+28.4%</div>
               <div className="text-sm text-muted-foreground">Growth Rate</div>
-            </motion.div>
+            </motion.div> */}
           </motion.div>
         </div>
       </div>

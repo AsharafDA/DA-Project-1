@@ -3,8 +3,18 @@ import { ArrowRight, Mail, Phone, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { useState } from "react";
 
 const ContactSection = () => {
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSendEmail = () => {
+    window.location.href = `mailto:${email}?subject=Hello&body=${encodeURIComponent(
+      message
+    )}`;
+  };
+
   return (
     <section id="contact" className="py-24 bg-surface-soft">
       <div className="container mx-auto px-4">
@@ -19,19 +29,27 @@ const ContactSection = () => {
           >
             <div>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
-                <span className="text-sm font-medium text-primary">Get in Touch</span>
+                <span className="text-sm font-medium text-primary">
+                  Get in Touch
+                </span>
               </div>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4">
-                Let's Build Something <span className="gradient-text">Amazing</span>
+                Let's Build Something{" "}
+                <span className="gradient-text">Amazing</span>
               </h2>
               <p className="text-muted-foreground text-lg">
-                Ready to transform your business with intelligent solutions? Get in touch with our team to discuss your project.
+                Ready to transform your business with intelligent solutions? Get
+                in touch with our team to discuss your project.
               </p>
             </div>
 
             <div className="space-y-6">
               {[
-                { icon: MapPin, label: "Visit us", value: "123 Tech Park, Innovation District, Bangalore, India" },
+                {
+                  icon: MapPin,
+                  label: "Visit us",
+                  value: "123 Tech Park, Innovation District, Bangalore, India",
+                },
                 { icon: Phone, label: "Call us", value: "+91 (800) 123-4567" },
                 { icon: Mail, label: "Email us", value: "info@dataapps.cloud" },
               ].map((item, index) => (
@@ -47,8 +65,12 @@ const ContactSection = () => {
                     <item.icon className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <div className="font-medium text-foreground">{item.label}</div>
-                    <div className="text-muted-foreground text-sm">{item.value}</div>
+                    <div className="font-medium text-foreground">
+                      {item.label}
+                    </div>
+                    <div className="text-muted-foreground text-sm">
+                      {item.value}
+                    </div>
                   </div>
                 </motion.div>
               ))}
@@ -66,29 +88,54 @@ const ContactSection = () => {
               <form className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-foreground">First Name</label>
+                    <label className="text-sm font-medium text-foreground">
+                      First Name
+                    </label>
                     <Input placeholder="John" className="h-12 rounded-xl" />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-foreground">Last Name</label>
+                    <label className="text-sm font-medium text-foreground">
+                      Last Name
+                    </label>
                     <Input placeholder="Doe" className="h-12 rounded-xl" />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">Email</label>
-                  <Input type="email" placeholder="john@company.com" className="h-12 rounded-xl" />
+                  <label className="text-sm font-medium text-foreground">
+                    Email
+                  </label>
+                  <Input
+                    type="email"
+                    placeholder="john@company.com"
+                    className="h-12 rounded-xl"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">Company</label>
-                  <Input placeholder="Your Company" className="h-12 rounded-xl" />
+                  <label className="text-sm font-medium text-foreground">
+                    Company
+                  </label>
+                  <Input
+                    placeholder="Your Company"
+                    className="h-12 rounded-xl"
+                  />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground">Message</label>
-                  <Textarea placeholder="Tell us about your project..." className="min-h-[120px] rounded-xl resize-none" />
+                  <label className="text-sm font-medium text-foreground">
+                    Message
+                  </label>
+                  <Textarea
+                    placeholder="Tell us about your project..."
+                    className="min-h-[120px] rounded-xl resize-none"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                  />
                 </div>
                 <Button
-                  type="submit"
+                  type="button"
                   size="lg"
+                  onClick={handleSendEmail}
                   className="w-full bg-gradient-to-r from-primary to-pink-500 hover:opacity-90 transition-opacity text-primary-foreground rounded-xl h-14 text-lg font-medium group"
                 >
                   Send Message
