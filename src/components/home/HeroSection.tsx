@@ -4,15 +4,15 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
 const floatingIcons = [
-  { Icon: Code, position: "top-20 left-[10%]", delay: 0 },
-  { Icon: Cloud, position: "top-32 right-[15%]", delay: 0.5 },
-  { Icon: Brain, position: "bottom-40 left-[15%]", delay: 1 },
-  { Icon: Cpu, position: "bottom-32 right-[10%]", delay: 1.5 },
+  { Icon: "https://i.ibb.co/XkC5ZJtb/FI-1.png", position: "top-32 left-[10%]", delay: 0 },
+  { Icon: "https://i.ibb.co/jn5Bp7B/FI-2.png", position: "top-32 right-[15%]", delay: 0.5 },
+  { Icon: "https://i.ibb.co/VpY8KgJF/FI-3.png", position: "bottom-40 left-[15%]", delay: 1 },
+  { Icon: "https://i.ibb.co/cKMCTYZ8/FI-4.png", position: "bottom-32 right-[10%]", delay: 1.5 },
 ];
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20;">
       {/* Background Gradient */}
       <div className="absolute inset-0 gradient-bg" />
       <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-bl from-primary/20 via-pink-500/10 to-transparent rounded-full blur-3xl" />
@@ -32,7 +32,7 @@ const HeroSection = () => {
             transition={{ duration: 4, repeat: Infinity, delay }}
             className="w-16 h-16 rounded-2xl bg-background/80 backdrop-blur-sm border border-border/50 shadow-xl flex items-center justify-center"
           >
-            <Icon className="w-8 h-8 text-primary" />
+            <img src={Icon} alt="Floating" />
           </motion.div>
         </motion.div>
       ))}
@@ -47,7 +47,9 @@ const HeroSection = () => {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-8"
           >
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-sm font-medium text-primary">Best SaaS Analytics Management</span>
+            <span className="text-sm font-bold text-primary">
+              Best SaaS Analytics Management
+            </span>
           </motion.div>
 
           {/* Main Heading */}
@@ -55,10 +57,13 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-4xl md:text-5xl lg:text-7xl font-display font-bold leading-tight mb-6"
+            className="animate-dropLetter text-4xl md:text-5xl lg:text-7xl font-display font-bold leading-tight mb-6"
           >
             Delivering Intelligent{" "}
-            <span className="gradient-text">Solutions</span>
+            <span className="rotating-text">
+              <span className="gradient-text">Solutions</span>
+              <span className="gradient-text">Software</span>
+            </span>
             <br />
             that Drive Progress
           </motion.h1>
@@ -68,9 +73,11 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
+            className="text-lg md:text-xl text-muted-foreground font-medium max-w-2xl mx-auto mb-10"
           >
-            Experience the future of healthcare, education, and sustainability with DataApps' unified digital platforms powered by AIoT and automation.
+            Experience the future of healthcare, education, and sustainability
+            with DataApps' unified digital platforms powered by AIoT and
+            automation.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -91,7 +98,7 @@ const HeroSection = () => {
               variant="outline"
               size="lg"
               asChild
-              className="rounded-full px-8 h-14 text-lg font-medium border-2 hover:bg-muted"
+              className="rounded-full px-8 h-14 text-lg font-medium border-2 bg-gradient-to-r from-primary to-pink-500 text-pink-50"
             >
               <Link to="/#services">Explore Services</Link>
             </Button>

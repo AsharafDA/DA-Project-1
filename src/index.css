@@ -1,6 +1,9 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
 
 @layer base {
   :root {
@@ -130,7 +133,8 @@
 }
 
 @keyframes float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px);
   }
   50% {
@@ -165,5 +169,86 @@
   }
   100% {
     transform: translateX(0%);
+  }
+}
+
+.NavbarText {
+  @apply text-muted-foreground font-inter font-medium hover:text-pink-600  transition-colors text-NavbarText;
+}
+
+.NavbarDropdown {
+  @apply flex items-center gap-1 text-muted-foreground font-inter font-medium hover:text-pink-600 transition-colors text-NavbarText;
+}
+
+.icon-container {
+  @apply relative bg-transparent cursor-pointer overflow-hidden flex text-muted-foreground font-inter font-bold rounded-full  text-NavbarText hover:text-rose-50 px-3 py-0.5;
+}
+
+.icon-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(to right, #893de4, #2596be);
+  transition: width 0.5s ease, background-color 0.3s ease 0.5s;
+  z-index: -1;
+}
+
+.icon-container:hover::before {
+  width: 100%;
+  color: aliceblue;
+}
+
+.icon-container:hover .icon {
+  transform: rotateY(180deg);
+}
+
+.icon {
+  font-size: 20px;
+  margin-right: 8px;
+  transition: transform 1s ease;
+  margin-top: 1px;
+}
+
+.label {
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 1;
+  transition: all 0.3s ease; /* smooth animation */
+}
+
+.rotating-text {
+  display: block;
+  position: relative;
+  color: linear-gradient(to right, #893de4, #2596be);
+}
+.rotating-text span {
+  position: absolute;
+  animation: rotateWords 5s infinite;
+  animation-fill-mode: both;
+  left: 32%;
+}
+
+.rotating-text span:nth-child(2) {
+  animation-delay: 3s;
+}
+@keyframes rotateWords {
+  0% {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  25% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: rotateX(-90deg);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateX(90deg);
+    opacity: 0;
   }
 }

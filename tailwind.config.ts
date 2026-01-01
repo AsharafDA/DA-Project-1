@@ -2,7 +2,22 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  content: [
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./src/**/*.{js,jsx,ts,tsx}",
+    "./node_modules/lightswind/**/*.{js,jsx,ts,tsx}",
+  ],
+
+  safelist: [
+    "bg-[#fffaf6]",
+    "bg- [#f6faff]",
+    "bg-[#fbf6ff]",
+    "bg-[#ff0000]",
+    "text-[#00ffcc]",
+    "border-[#333333]",
+  ],
   prefix: "",
   theme: {
     container: {
@@ -14,8 +29,23 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        poppins: [
+          "Poppins",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "Noto Sans",
+        ],
+        inter: ["Inter", "sans-serif"],
         display: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
+      },
+      fontSize: {
+        NavbarText: "16px",
+        DropdownText: "15px",
+        DropdownBelowText: "13px",
       },
       colors: {
         border: "hsl(var(--border))",
@@ -94,7 +124,21 @@ export default {
           "0%": { opacity: "0", filter: "blur(10px)" },
           "100%": { opacity: "1", filter: "blur(0)" },
         },
+        bounceHeading: {
+          "0%": { transform: "translateY(-20px)", opacity: "0" },
+          "50%": { transform: "translateY(10px)", opacity: "1" },
+          "100%": { transform: "translateY(0)", opacity: "1" },
+        },
+        dropIn: {
+          "0%": { transform: "translateY(-100%)", opacity: "0" },
+          "100%": { transform: "translateY(0)", opacity: "1" },
+        },
+        dropLetter: {
+          "0%": { transform: "translateY(-100%)", opacity: "0" },
+          "100%": { transform: "translateY(0)", opacity: "1" },
+        },
       },
+
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
@@ -104,6 +148,9 @@ export default {
         "slide-in-right": "slide-in-right 0.6s ease-out forwards",
         "scale-in": "scale-in 0.5s ease-out forwards",
         "blur-in": "blur-in 0.6s ease-out forwards",
+        bounceHeading: "bounceHeading 1s ease-out",
+        dropIn: "dropIn 0.9s ease-out backwards",
+        dropLetter: "dropLetter 0.6s ease forwards",
       },
     },
   },

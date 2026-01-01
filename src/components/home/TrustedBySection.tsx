@@ -35,7 +35,7 @@ const TrustedBySection = () => {
           <h2 className="text-2xl md:text-3xl font-display font-bold mb-4">
             Trusted by Industry Leaders
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-muted-foreground font-semibold max-w-2xl mx-auto">
             Join hundreds of forward-thinking organizations already transforming
             their operations with DataApps' intelligent platforms.
           </p>

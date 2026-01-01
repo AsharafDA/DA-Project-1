@@ -8,6 +8,7 @@ export const services = [
     description: "We design and develop high-performance websites and mobile applications that are secure, scalable, and user-friendly. From e-commerce platforms to data-driven dashboards and mobile apps, our solutions deliver real business results.",
     icon: Code,
     color: "from-violet-300 to-violet-700",
+    
     features: [
       "Custom Web Applications",
       "Progressive Web Apps (PWA)",

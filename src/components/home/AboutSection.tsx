@@ -12,9 +12,9 @@ const technologies = [
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-24 bg-background">
+    <section id="about" className="py-24 bg-background overflow-hidden">
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="overflow-hidden relative grid lg:grid-cols-2 gap-12 items-center">
           {/* Image */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
@@ -25,7 +25,7 @@ const AboutSection = () => {
           >
             <div className="relative rounded-3xl overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop"
+                src="https://i.ibb.co/ycc5b1rq/about-us.jpg"
                 alt="About DataApps"
                 className="w-full h-auto"
               />
@@ -55,7 +55,7 @@ const AboutSection = () => {
             className="space-y-6"
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
-              <span className="text-sm font-medium text-primary">About DataApps</span>
+              <span className="text-sm font-bold text-primary">About DataApps</span>
             </div>
 
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold leading-tight">
@@ -63,17 +63,17 @@ const AboutSection = () => {
               <span className="gradient-text">Smart Operations</span>
             </h2>
 
-            <p className="text-muted-foreground text-lg leading-relaxed">
+            <p className="text-muted-foreground text-lg leading-relaxed font-semibold">
               DataApps is a technology solutions company focused on simplifying work and driving innovation across healthcare, education, automotive, and sustainability. We design cloud-based web and mobile platforms that automate processes, improve decision-making, and deliver seamless digital experiences.
             </p>
 
-            <p className="text-muted-foreground text-lg leading-relaxed">
+            <p className="text-muted-foreground text-lg leading-relaxed font-semibold">
               With deep domain expertise and modern technologies like IoT, AI, and automation, we create real impact. From smarter hospitals to next-gen ERPs and sustainable building systems, our solutions empower businesses and communities to thrive.
             </p>
 
             {/* Technology Stack */}
             <div className="space-y-4 pt-4">
-              <h4 className="font-semibold text-foreground">Our Technology Stack</h4>
+              <h4 className=" text-foreground font-bold">Our Technology Stack</h4>
               <div className="flex flex-wrap gap-3">
                 {technologies.map((tech, index) => (
                   <motion.span

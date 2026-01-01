@@ -43,15 +43,15 @@ const ContactSection = () => {
               </p>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-6 font-inter relative overflow-hidden">
               {[
                 {
                   icon: MapPin,
                   label: "Visit us",
-                  value: "123 Tech Park, Innovation District, Bangalore, India",
+                  value: "161 L 2 floor, E Ponnurangam Rd, east, Coimbatore, Tamil Nadu 641002",
                 },
-                { icon: Phone, label: "Call us", value: "+91 (800) 123-4567" },
-                { icon: Mail, label: "Email us", value: "info@dataapps.cloud" },
+                { icon: Phone, label: "Call us", value: "+91 96886 92991" },
+                { icon: Mail, label: "Email us", value: "sales@dataapps.cloud" },
               ].map((item, index) => (
                 <motion.div
                   key={item.label}
@@ -68,7 +68,7 @@ const ContactSection = () => {
                     <div className="font-medium text-foreground">
                       {item.label}
                     </div>
-                    <div className="text-muted-foreground text-sm">
+                    <div className="text-muted-foreground text-sm font-bold">
                       {item.value}
                     </div>
                   </div>

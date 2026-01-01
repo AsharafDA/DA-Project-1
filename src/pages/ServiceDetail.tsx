@@ -5,17 +5,21 @@ import { Button } from "@/components/ui/button";
 import { services } from "@/data/services";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { useState } from "react";
 
 const ServiceDetail = () => {
   const { serviceId } = useParams();
   const service = services.find((s) => s.id === serviceId);
   const currentIndex = services.findIndex((s) => s.id === serviceId);
   const nextService = services[(currentIndex + 1) % services.length];
-  const prevService = services[(currentIndex - 1 + services.length) % services.length];
+  const prevService =
+    services[(currentIndex - 1 + services.length) % services.length];
 
   if (!service) {
     return <Navigate to="/" replace />;
   }
+
+  const [backtoserivce,setBacktoservice] = useState(false);
 
   return (
     <div className="min-h-screen bg-background">
@@ -25,7 +29,9 @@ const ServiceDetail = () => {
       <section className="relative pt-32 pb-20 overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0 gradient-bg" />
-        <div className={`absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl ${service.color} opacity-20 rounded-full blur-3xl`} />
+        <div
+          className={`absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl ${service.color} opacity-20 rounded-full blur-3xl`}
+        />
 
         <div className="container mx-auto px-4 relative z-10">
           {/* Breadcrumb */}
@@ -33,16 +39,19 @@ const ServiceDetail = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-8"
+            className="mb-8 group relative inline-flex items-center gap-2 px-2 py-1 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 text-white font-semibold shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl"
           >
             <Link
               to="/#services"
-              className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+              className="inline-flex items-center gap-2 text-white hover:text-white transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
-              Back to Services
+              <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 
+               transition-all duration-100 ease-in-out 
+               group-hover:max-w-xs group-hover:opacity-100 group-hover:px-2 text-white">Back to services</span>
             </Link>
           </motion.div>
+
 
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Content */}
@@ -50,7 +59,7 @@ const ServiceDetail = () => {
               initial={{ opacity: 0, x: -40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
-              className="space-y-6"
+              className="space-y-6 relative overflow-hidden"
             >
               {/* Icon */}
               <motion.div
@@ -92,7 +101,9 @@ const ServiceDetail = () => {
                   alt={service.title}
                   className="w-full h-auto"
                 />
-                <div className={`absolute inset-0 bg-gradient-to-tr ${service.color} opacity-20`} />
+                <div
+                  className={`absolute inset-0 bg-gradient-to-tr ${service.color} opacity-20`}
+                />
               </div>
               {/* Floating Elements */}
               <motion.div
@@ -125,7 +136,7 @@ const ServiceDetail = () => {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 relative overflow-hidden">
             {service.features.map((feature, index) => (
               <motion.div
                 key={feature}
@@ -135,12 +146,17 @@ const ServiceDetail = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="p-8 bg-background rounded-2xl border border-border/50 hover:shadow-lg hover:border-primary/30 transition-all group"
               >
-                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
+                <div
+                  className={`w-12 h-12 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}
+                >
                   <CheckCircle2 className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="text-xl font-display font-bold mb-2">{feature}</h3>
+                <h3 className="text-xl font-display font-bold mb-2">
+                  {feature}
+                </h3>
                 <p className="text-muted-foreground text-sm">
-                  Professional implementation with industry best practices and modern technologies.
+                  Professional implementation with industry best practices and
+                  modern technologies.
                 </p>
               </motion.div>
             ))}
@@ -149,7 +165,7 @@ const ServiceDetail = () => {
       </section>
 
       {/* Benefits Section */}
-      <section className="py-24 bg-background">
+      <section className="py-24 bg-background relative overflow-hidden">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -159,7 +175,8 @@ const ServiceDetail = () => {
               transition={{ duration: 0.8 }}
             >
               <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-                Why Choose Our <span className="gradient-text">{service.shortTitle}</span>?
+                Why Choose Our{" "}
+                <span className="gradient-text">{service.shortTitle}</span>?
               </h2>
               <div className="space-y-6">
                 {service.benefits.map((benefit, index) => (
@@ -171,7 +188,9 @@ const ServiceDetail = () => {
                     transition={{ duration: 0.4, delay: index * 0.1 }}
                     className="flex items-start gap-4"
                   >
-                    <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${service.color} flex items-center justify-center shrink-0`}>
+                    <div
+                      className={`w-8 h-8 rounded-lg bg-gradient-to-br ${service.color} flex items-center justify-center shrink-0`}
+                    >
                       <CheckCircle2 className="w-5 h-5 text-white" />
                     </div>
                     <span className="text-lg text-foreground">{benefit}</span>
@@ -200,34 +219,28 @@ const ServiceDetail = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-br from-primary to-pink-500">
-        <div className="container mx-auto px-4 text-center">
+      <section className="py-20">
+        <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl mx-auto"
+            className="relative bg-gradient-to-br from-primary/20 via-background to-pink-500/20 rounded-3xl p-12 text-center border border-border/50"
           >
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white mb-6">
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
               Ready to Get Started?
             </h2>
-            <p className="text-white/80 text-lg mb-8">
-              Let's discuss how our {service.shortTitle} solutions can transform your business.
+            <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto font-semibold">
+              Transform your operations with {service.title}. Schedule a demo
+              today and see the difference.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                className="bg-white text-primary hover:bg-white/90 rounded-full px-8 h-14 text-lg font-medium"
-              >
-                Schedule a Demo
+            <div className="flex flex-wrap justify-center gap-4">
+              <Button className="bg-gradient-to-r from-primary to-pink-500 hover:opacity-90 text-primary-foreground rounded-full px-8 py-6 text-lg">
+                Schedule Demo
+                <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-2 border-white text-white hover:bg-white/10 rounded-full px-8 h-14 text-lg font-medium"
-              >
-                Contact Us
+              <Button className="bg-gradient-to-r from-primary to-pink-500 hover:opacity-90 text-primary-foreground rounded-full px-8 py-6 text-lg">
+                Contact Sales
               </Button>
             </div>
           </motion.div>

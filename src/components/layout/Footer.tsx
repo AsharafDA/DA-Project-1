@@ -1,5 +1,16 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook, Instagram } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Linkedin,
+  Twitter,
+  Facebook,
+  Instagram,
+  WholeWord,
+  WholeWordIcon,
+  Earth,
+} from "lucide-react";
 import { services } from "@/data/services";
 import logo from "@/assets/logo.png";
 
@@ -10,9 +21,15 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Company Info */}
           <div className="space-y-6">
-            <img src={logo} alt="DataApps" className="h-10 w-auto brightness-0 invert" />
+            <img
+              src={logo}
+              alt="DataApps"
+              className="h-10 w-auto brightness-0 invert"
+            />
             <p className="text-background/70 text-sm leading-relaxed">
-              DataApps is a technology solutions company focused on simplifying work and driving innovation across healthcare, education, automotive, and sustainability.
+              DataApps is a technology solutions company focused on simplifying
+              work and driving innovation across healthcare, education,
+              automotive, and sustainability.
             </p>
             <div className="flex gap-4">
               {[Linkedin, Twitter, Facebook, Instagram].map((Icon, index) => (
@@ -48,7 +65,7 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-6">Quick Links</h4>
             <ul className="space-y-3">
-              {["About Us", "Our Products", "Case Studies", "Blog", "Careers", "Contact"].map((item) => (
+              {["About Us", "Our Products"].map((item) => (
                 <li key={item}>
                   <Link
                     to="/#"
@@ -65,19 +82,34 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-6">Contact Us</h4>
             <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-primary mt-0.5 shrink-0" />
-                <span className="text-background/70 text-sm">
-                  123 Tech Park, Innovation District, Bangalore, India
-                </span>
-              </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-primary shrink-0" />
-                <span className="text-background/70 text-sm">+91 (800) 123-4567</span>
+                <span className="text-background/70 text-sm">
+                  {" "}
+                  +91 96886 92991
+                </span>
               </li>
+
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-primary shrink-0" />
-                <span className="text-background/70 text-sm">info@dataapps.cloud</span>
+                <span className="text-background/70 text-sm">
+                  sales@dataapps.cloud
+                </span>
+              </li>
+
+              <li className="flex items-center gap-3">
+                <Earth className="w-5 h-5 text-primary shrink-0" />
+                <span className="text-background/70 text-sm">
+                  www.dataapps.cloud
+                </span>
+              </li>
+
+              <li className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-primary flex shrink-0 mt-3" />
+                <span className="text-background/70 text-sm">
+                  Address: 161 L 2 floor, E Ponnurangam Rd, east, Coimbatore,
+                  Tamil Nadu 641002
+                </span>
               </li>
             </ul>
           </div>
@@ -88,10 +120,16 @@ const Footer = () => {
             © {new Date().getFullYear()} DataApps. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <Link to="#" className="text-background/50 hover:text-background transition-colors text-sm">
+            <Link
+              to="#"
+              className="text-background/50 hover:text-background transition-colors text-sm"
+            >
               Privacy Policy
             </Link>
-            <Link to="#" className="text-background/50 hover:text-background transition-colors text-sm">
+            <Link
+              to="#"
+              className="text-background/50 hover:text-background transition-colors text-sm"
+            >
               Terms of Service
             </Link>
           </div>
